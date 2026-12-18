@@ -1,0 +1,1 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createProject} from '../lib/projects.mjs';test('creates brief',()=>assert.equal(createProject(' hello ','Video','1').brief,'hello'));test('rejects invalid brief',()=>assert.throws(()=>createProject(' ','Video','1')));test('rejects invalid kind',()=>assert.throws(()=>createProject('hello','other','1')));
