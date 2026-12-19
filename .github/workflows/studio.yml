@@ -1,0 +1,65 @@
+name: CreativeOS production
+on:
+  workflow_dispatch:
+    inputs:
+      output:
+        description: Fixed production job
+        type: choice
+        options: [Verify, Posters, Aureus, Nexus, Products]
+        required: true
+      approved:
+        description: I checked the free compute and artifact allowance for this job
+        type: boolean
+        default: false
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: creativeos-production
+  cancel-in-progress: false
+jobs:
+  produce:
+    if: inputs.approved && github.ref == 'refs/heads/main' && github.repository == '0xSHSH/CreativeOS' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      JOB: ${{ inputs.output }}
+      NEXT_TELEMETRY_DISABLED: '1'
+      CHROME_BIN: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - name: Prepare tools and run tests
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-liberation2
+          npm test
+          npm run build
+      - name: Run one selected pipeline
+        run: |
+          case "$JOB" in
+            Verify) npm run e2e ;;
+            Posters) npm run studio ;;
+            Aureus|Nexus) npm run render -- "$JOB" ;;
+            Products)
+              sudo apt-get install -y --no-install-recommends blender
+              npm run products ;;
+            *) exit 1 ;;
+          esac
+          npm run verify
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: creativeos-${{ inputs.output }}-${{ github.run_number }}
+          path: |
+            public/
+            media/kit/
+            media/*.png
+            test-results/**/*.png
+          if-no-files-found: error
+          retention-days: 1
