@@ -94,29 +94,35 @@ function Preview({ p }) {
 }
 function Ribbon() {
   return (
-    <svg
-      aria-hidden
-      viewBox="0 0 1120 340"
-      preserveAspectRatio="none"
-      className="ribbon"
-    >
+    <svg className="ribbon" aria-hidden="true" viewBox="0 0 480 420">
       <defs>
-        <linearGradient id="foil" x1="0" x2="1" y1=".2" y2=".55">
-          <stop stopColor="#4e34cd" />
-          <stop offset=".33" stopColor="#7268ff" />
-          <stop offset=".59" stopColor="#ad9fff" />
-          <stop offset=".8" stopColor="#8551ff" />
-          <stop offset="1" stopColor="#d6a1ff" />
+        <linearGradient id="ink" x2="0.86" y2="0.55">
+          <stop stopColor="#9dd9ff" />
+          <stop offset=".36" stopColor="#516bff" />
+          <stop offset=".78" stopColor="#2644e7" />
+          <stop offset="1" stopColor="#142686" />
         </linearGradient>
       </defs>
-      {Array.from({ length: 105 }, (_, i) => (
-        <path
+      {Array.from({ length: 52 }, (_, i) => (
+        <rect
           key={i}
-          fill="none"
-          opacity={0.34 + i * 0.006}
-          stroke="url(#foil)"
-          strokeWidth="1.35"
-          d={`M 40 ${355 + i} C 510 ${185 - i * 3} 490 ${20 + i * 4} 733 ${126 + i * 1.6} S 960 ${-159 + i * 3} 1190 ${34 + i * 2.4}`}
+          x="-121"
+          y="-120"
+          width="242"
+          height="240"
+          rx="40"
+          fill="url(#ink)"
+          stroke="#f4f6ff"
+          strokeWidth="1.1"
+          transform={
+            "translate(" +
+            (140 + i * 4.4) +
+            " " +
+            (273 - i * 2.5) +
+            ") rotate(" +
+            (i * 2.8 - 28) +
+            ") scale(1 .74)"
+          }
         />
       ))}
     </svg>
@@ -354,6 +360,7 @@ export default function Studio() {
     visible = projects.filter((p) =>
       (p.title + " " + p.brief + " " + p.kind).toLowerCase().includes(query),
     );
+  const StudioIcon = icons[kinds.indexOf(kind)];
   const home = section === "Overview";
   const gallery = (
     <div className="cards">
@@ -478,9 +485,11 @@ export default function Studio() {
                 <div className="intro">
                   <span>
                     <Sparkles size={15} />
-                    Creative studio
+                    Creative workspace
                   </span>
-                  <h1>What will you create?</h1>
+                  <h1>
+                    What will you <em>create?</em>
+                  </h1>
                   <form onSubmit={submit}>
                     <textarea
                       ref={field}
@@ -498,7 +507,7 @@ export default function Studio() {
                     />
                     <div className="bar">
                       <div className="selector">
-                        <Clapperboard size={16} />
+                        <StudioIcon size={16} />
                         <select
                           aria-label="Studio"
                           value={kind}
@@ -530,7 +539,7 @@ export default function Studio() {
                 <span>Template mode · AI off</span>
               </div>
               <div className="heading">
-                <h2>Featured projects</h2>
+                <h2>Studio showcase</h2>
                 <button onClick={() => nav("Asset library")}>
                   View assets <ArrowRight />
                 </button>

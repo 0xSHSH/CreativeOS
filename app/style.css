@@ -733,3 +733,300 @@ label,
     padding-inline: 12px;
   }
 }
+@font-face {
+  font-family: Manrope;
+  src: url(/manrope.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url(/fraunces.woff2) format("woff2");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --muted: #646675;
+  --line: #dedee4;
+  --accent: #2944d1;
+}
+body {
+  background: #fafafa;
+  color: #151627;
+  font:
+    500 16px/1.5 Manrope,
+    Arial,
+    sans-serif;
+}
+aside {
+  background: #fff;
+}
+.brand {
+  font-size: 23px;
+  letter-spacing: -1.15px;
+}
+.brand i {
+  background: repeating-linear-gradient(
+    115deg,
+    #334ff2 0 4px,
+    transparent 4px 6px
+  );
+}
+nav small {
+  color: #686a78;
+  letter-spacing: 0.12em;
+}
+nav button {
+  color: #484b5d;
+  font-weight: 600;
+}
+nav button:hover,
+.selector,
+option,
+.chip {
+  background: #f4f5f9;
+  color: #202235;
+  border-color: var(--line);
+}
+nav .selected {
+  color: #223ccb;
+  background: #edf0ff;
+}
+header,
+header .row:last-child,
+header b {
+  color: #292a3b;
+  font-size: 14px;
+}
+header .row span {
+  color: var(--muted);
+}
+.account > span {
+  background: #e0e7ff;
+  color: #203bb6;
+}
+.account b {
+  font-size: 14px;
+}
+.primary {
+  background: #1b1c2a;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 11px;
+}
+.primary:hover {
+  background: #243dd4;
+  color: white;
+}
+.hero {
+  background: linear-gradient(105deg, #f0f2ff, #d5ddff);
+  border: 1px solid #d4dbf6;
+  border-radius: 24px;
+}
+.hero:after {
+  display: none;
+}
+.ribbon {
+  left: auto;
+  right: -2%;
+  top: 50%;
+  transform: translateY(-50%);
+  height: auto;
+  width: 43%;
+}
+.intro {
+  padding: 38px 4%;
+}
+.intro span {
+  color: #3146b2;
+  font-weight: 800;
+  font-size: 11px;
+}
+h1,
+h2,
+h3,
+.info b {
+  font-weight: 750;
+  letter-spacing: -0.045em;
+}
+.intro h1 {
+  font-size: clamp(36px, 4.05vw, 69px);
+  letter-spacing: -0.063em;
+  line-height: 1.12;
+  margin: 13px 0 27px;
+}
+em {
+  font:
+    italic 440 1.08em/1 Fraunces,
+    Georgia,
+    serif;
+  color: #2c46db;
+  letter-spacing: -0.06em;
+}
+form {
+  background: white;
+  border: 1px solid #d8dbee;
+  box-shadow: 0 8px 20px #22368710;
+  width: 65%;
+  padding: 18px;
+  border-radius: 18px;
+}
+form:focus-within,
+input:focus {
+  border-color: #415bf4;
+  outline: 2px solid #526cff33;
+}
+textarea::placeholder {
+  color: #717588;
+}
+textarea {
+  height: 62px;
+  font-size: 17px;
+}
+.bar .primary {
+  background: #304aea;
+  color: #fff;
+  padding: 11px 17px;
+}
+.bar .primary:disabled {
+  background: #e3e6f1;
+  color: #64687a;
+  opacity: 1;
+}
+.heading button {
+  font-size: 14px;
+  color: #3042b3;
+  font-weight: 700;
+}
+h2 {
+  font-size: 26px;
+}
+.card {
+  background: white;
+  border-color: #e1e2e7;
+  border-radius: 18px;
+  transition:
+    transform 0.22s,
+    box-shadow 0.22s;
+}
+.card:hover {
+  color: #243ece;
+  transform: translateY(-3px);
+  box-shadow: 0 9px 25px #10112410;
+  border-color: #c6cce6;
+}
+.cover {
+  aspect-ratio: 1.62;
+  background-color: #100e1c;
+  color: white;
+}
+.info b {
+  font-size: 20px;
+}
+.info p,
+.account p {
+  font-size: 14px;
+}
+.info svg {
+  width: 21px;
+  height: 21px;
+}
+.empty {
+  color: #55596e;
+  border-color: #b6bbcc;
+  background: #fff;
+}
+dialog {
+  background: white;
+  color: #181927;
+  border: 0;
+  padding: 32px;
+  box-shadow: 0 30px 90px #11132c30;
+}
+dialog::backdrop,
+.scrim {
+  background: #17182d80;
+  backdrop-filter: blur(6px);
+}
+label {
+  color: #414457;
+  font-size: 14px;
+  font-weight: 650;
+}
+input {
+  background: #f8f9fc;
+  color: #171925;
+  border-color: #dcdfe7;
+  height: 43px;
+  font-weight: 500;
+}
+dialog p,
+.entry {
+  font-size: 14px;
+}
+.toast {
+  background: #1a2039;
+  color: white;
+}
+@media (max-width: 1000px) {
+  .intro h1 {
+    font-size: 5vw;
+  }
+}
+@media (max-width: 720px) {
+  .ribbon {
+    width: 43%;
+    top: 9%;
+    right: -14%;
+  }
+  .intro {
+    padding: 24px 14px 15px;
+  }
+  .intro h1 {
+    font-size: clamp(30px, 7vw, 42px);
+    max-width: 73%;
+    margin-bottom: 16px;
+  }
+  .intro span {
+    font-size: 10px;
+  }
+  form {
+    padding: 12px;
+    width: 100%;
+  }
+  textarea {
+    font-size: 16px;
+  }
+  .primary,
+  .bar .primary {
+    font-size: 12px;
+    padding: 9px;
+  }
+  .heading button {
+    font-size: 12px;
+  }
+  h2 {
+    font-size: 21px;
+  }
+  dialog {
+    padding: 15px;
+  }
+  .selector {
+    font-size: 12px;
+  }
+  header .row,
+  header b {
+    font-size: 12px;
+  }
+  .status {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
