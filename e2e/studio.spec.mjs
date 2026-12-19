@@ -97,3 +97,19 @@ test("Velocity loads actual GLB, pauses and switches finish", async ({
   await page.waitForTimeout(600);
   expect(await page.locator("canvas").screenshot()).not.toEqual(a);
 });
+test("rejects invalid HTTP requests before rendering", async ({ request }) => {
+  const data = { format: "json", project: {} };
+  expect((await request.post("/api/export", { data })).status()).toBe(403);
+  expect(
+    (
+      await request.post("/api/export", { data, headers: { "x-studio": "1" } })
+    ).status(),
+  ).toBe(400);
+  expect((await request.put("/api/workspace", { data: {} })).status()).toBe(
+    401,
+  );
+  const response = await request.get("/api/workspace");
+  expect(response.status()).toBe(503);
+  expect(response.headers()["set-cookie"]).toMatch(/httponly/i);
+  expect(response.headers()["cache-control"]).toContain("no-store");
+});

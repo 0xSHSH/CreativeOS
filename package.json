@@ -8,7 +8,10 @@
     "start": "next start",
     "test": "node --test",
     "render": "node scripts/render.mjs",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "products": "node scripts/products.mjs",
+    "verify": "node scripts/verify.mjs",
+    "studio": "node scripts/studio.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "1.2.2",
