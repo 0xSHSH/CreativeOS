@@ -1,3 +1,9 @@
-import './style.css';
-export const metadata={title:'CreativeOS Cloud'};
-export default function Layout({children}){return <html lang="en"><body>{children}</body></html>}
+import "./style.css";
+export const metadata = { title: "CreativeOS Cloud" };
+export default function Layout({ children }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}

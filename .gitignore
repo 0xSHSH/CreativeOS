@@ -6,3 +6,5 @@ node_modules/
 media/
 .vercel/
 __pycache__/
+test-results/
+playwright-report/
